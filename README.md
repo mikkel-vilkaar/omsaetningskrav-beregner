@@ -24,3 +24,12 @@ Husk også spillenes bidragsprocent: hvis en spillemaskine tæller 100 % og bord
 Spil kun for penge, du har råd til at tabe. [ROFUS](https://www.spillemyndigheden.dk/rofus) og [StopSpillet](https://stopspillet.dk/) hjælper, hvis det tager overhånd.
 
 Licens: MIT
+
+## Kilder
+
+- [Spillemyndigheden](https://www.spillemyndigheden.dk/)
+- [StopSpillet](https://www.stopspillet.dk/)
+- [Casino-bonusser](https://www.casino-bonusser.com/)
+
+
+
