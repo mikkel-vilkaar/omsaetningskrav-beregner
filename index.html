@@ -1,15 +1,79 @@
-<!doctype html><html lang="da"><meta charset="utf-8"><title>Omsætningskrav-beregner</title>
-<body style="font-family:sans-serif;max-width:480px;margin:2em auto">
-<h1>Omsætningskrav-beregner</h1>
-<label>Indskud (kr) <input id="d" type="number" value="500"></label><br>
-<label>Bonus (kr) <input id="b" type="number" value="500"></label><br>
-<label>Krav (x) <input id="x" type="number" value="10"></label><br>
-<label><input id="inc" type="checkbox"> Kravet gælder bonus + indskud</label><br>
-<label>Bidragsprocent (%) <input id="p" type="number" value="100"></label><br>
-<p id="r"></p>
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Omsætningskrav-beregner – regn gennemspilskravet ud før du siger ja til en bonus</title>
+<meta name="description" content="En lille beregner og forklaring af gennemspilskrav (omsætningskrav) på danske casinobonusser: sådan regner du beløbet ud, og hvad reglerne siger.">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.65;color:#1f1b2e}
+header{border-bottom:2px solid #5b3f8c;margin-bottom:1.5rem}
+a{color:#5b3f8c}
+table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border:1px solid #d9d2e9;padding:.4rem .6rem;text-align:left}
+th{background:#f3eefb}
+fieldset{border:1px solid #d9d2e9;padding:1rem;margin:1rem 0}
+label{display:block;margin:.4rem 0}
+input,select{padding:.3rem;font-size:1rem}
+output{font-weight:700}
+.note{background:#fbf8e8;border-left:4px solid #c9a227;padding:.6rem 1rem}
+footer{margin-top:3rem;font-size:.9rem;color:#5c566b}
+</style>
+</head>
+<body>
+<header>
+<p><strong>Omsætningskrav-beregner</strong> · et lille open source-projekt af Mikkel Vilkaar</p>
+</header>
+
+<h1>Omsætningskrav: sådan regner du det ud</h1>
+
+<p>En velkomstbonus ser enkel ud: indsæt 100 kr., få 100 kr. oveni. Men det tal, der afgør om tilbuddet er noget værd, står længere nede i vilkårene: gennemspilskravet, som de fleste kalder omsætningskravet. Det fortæller, hvor meget du skal spille for, før gevinster fra bonussen kan hæves.</p>
+
+<p>Jeg lavede beregneren her, fordi jeg selv blev forvirret af, at nogle udbydere regner kravet af bonussen alene, mens andre regner det af indskud plus bonus. Forskellen er ofte en fordobling af beløbet.</p>
+
+<h2>Beregneren</h2>
+<fieldset>
+<label>Indskud (kr.) <input id="dep" type="number" min="0" value="100"></label>
+<label>Bonus (kr.) <input id="bon" type="number" min="0" value="100"></label>
+<label>Gennemspilskrav (gange) <input id="x" type="number" min="0" max="10" value="10"></label>
+<label>Kravet gælder for
+<select id="base"><option value="bonus">kun bonus</option><option value="both" selected>indskud + bonus</option></select></label>
+<p>Du skal omsætte for: <output id="res">2.000 kr.</output></p>
+<p id="warn"></p>
+</fieldset>
+
+<h2>Formlen</h2>
+<table>
+<tr><th>Type</th><th>Formel</th><th>Eksempel (100 kr. + 100 kr., 10x)</th></tr>
+<tr><td>Krav på bonus</td><td>bonus × krav</td><td>100 × 10 = 1.000 kr.</td></tr>
+<tr><td>Krav på indskud + bonus</td><td>(indskud + bonus) × krav</td><td>200 × 10 = 2.000 kr.</td></tr>
+</table>
+
+<h2>Hvad siger de danske regler?</h2>
+<p>For udbydere med dansk licens sætter reglerne et loft. Ifølge <a href="https://spillemyndigheden.dk/borgere-og-spillere/tilbud-bonusser-og-gennemspilskrav-forstaa-spiludbydernes-regler-og-vilkaar">Spillemyndighedens forklaring af bonusser og gennemspilskrav</a> må kravet højst være 10 gange, alle spil der tæller med skal bidrage 100 procent, og der må ikke være gennemspilskrav på gevinster vundet med selve tilbuddet. Selve bestemmelsen står i <a href="https://www.jurabibliotek.dk/bekendtgoerelse-om-onlinekasino/kapitel/9">bekendtgørelse om onlinekasino, kapitel 9</a>, hvor det også fremgår, at du skal have mindst 60 dage til at opfylde vilkårene.</p>
+
+<p>Når jeg sammenligner konkrete tilbud, bruger jeg ofte oversigten hos <a href="https://www.casino-bonusser.com/">Casino Bonusser</a> som udgangspunkt og regner så kravet efter med beregneren, før jeg tager imod noget.</p>
+
+<div class="note">
+<p><strong>Spil med omtanke.</strong> En bonus er markedsføring, ikke gratis penge. Hvis spil fylder for meget, kan du udelukke dig selv i <a href="https://www.rofus.nu/">ROFUS</a> og få gratis, anonym rådgivning hos <a href="https://www.stopspillet.dk/">StopSpillet</a>.</p>
+</div>
+
+<h2>Om projektet</h2>
+<p>Koden ligger i repoet <a href="https://github.com/mikkel-vilkaar/omsaetningskrav-beregner">mikkel-vilkaar/omsaetningskrav-beregner</a>. Rettelser og forslag er velkomne som issues.</p>
+
+<footer>
+<p>Opdateret december 2026 · Ingen cookies, ingen tracking.</p>
+</footer>
+
 <script>
-function c(){const d=+D.value,b=+B.value,x=+X.value,p=+P.value||100;const base=INC.checked?d+b:b;
-R.textContent='Du skal omsætte '+Math.round(base*x*100/p).toLocaleString('da-DK')+' kr.';}
-const [D,B,X,P,INC,R]=['d','b','x','p','inc','r'].map(i=>document.getElementById(i));
-document.querySelectorAll('input').forEach(e=>e.oninput=c);c();
-</script></body></html>
+function f(n){return n.toLocaleString('da-DK')+' kr.'}
+function calc(){
+ var d=+document.getElementById('dep').value||0,b=+document.getElementById('bon').value||0,x=+document.getElementById('x').value||0,base=document.getElementById('base').value;
+ var r=(base==='both'?d+b:b)*x;
+ document.getElementById('res').textContent=f(r);
+ document.getElementById('warn').textContent=x>10?'Bemærk: over 10x er ikke tilladt for udbydere med dansk licens.':'';
+}
+['dep','bon','x','base'].forEach(function(i){document.getElementById(i).addEventListener('input',calc)});calc();
+</script>
+</body>
+</html>
