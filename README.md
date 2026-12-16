@@ -33,3 +33,6 @@ Licens: MIT
 
 
 
+
+
+Live-version: https://mikkel-vilkaar.github.io/omsaetningskrav-beregner/
